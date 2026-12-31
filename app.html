@@ -217,7 +217,7 @@ if(x.id=="wz"){wz=x.value=="g"?"g":+x.value;save("wz",wz);tick();return}
 if(x.id=="tz"){tz=x.value=="g"?"g":+x.value;save("tz2",tz);tick();return}
 const O={i:offI,c:offC,t:offT},key=d.all||["i","c","t"].find(k=>d[k]);if(!key)return;
 if(d.all){const all=[...$("flt").querySelectorAll(`[data-${key}]`)].map(b=>b.dataset[key]);O[key].splice(0,99,...(x.checked?[]:all))}else x.checked?O[key].splice(O[key].indexOf(d[key]),1):O[key].push(d[key]);save("offI",offI);save("offC",offC);save("offT",offT);drawNews()});
-const VER=5,UPD="https://raw.githubusercontent.com/Aliseyrany/fxdesk-update/main/";
+const VER=6,UPD="https://raw.githubusercontent.com/Aliseyrany/fxdesk-update/main/";
 function showVer(){if(!$("foot").textContent.includes("FXDESK v"))$("foot").textContent+="\nFXDESK v1.0.0"}
 setInterval(showVer,500);
 async function checkUpdate(){try{const v=await(await fetch(UPD+"version.json?t="+Date.now(),{cache:"no-store"})).json();if(!(v.version>VER))return;
